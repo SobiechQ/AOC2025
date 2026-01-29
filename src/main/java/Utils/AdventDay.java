@@ -15,15 +15,15 @@ public abstract class AdventDay {
         this.fileName = fileName;
     }
 
-    public abstract int firstTask();
+    public abstract long firstTask();
 
-    public abstract int secondTask();
+    public abstract long secondTask();
 
-    public List<String> lines() {
+    public Stream<String> lines() {
         try (final var reader = new BufferedReader(new FileReader("src/main/resources/" + this.getFileName()))) {
-            return reader.lines().toList();
+            return reader.lines().toList().stream();
         } catch (Exception _) {
-            return List.of();
+            return Stream.of();
         }
     }
 }

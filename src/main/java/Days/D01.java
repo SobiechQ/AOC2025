@@ -15,7 +15,7 @@ public class D01 extends AdventDay {
     }
 
     private Queue<Integer> inputQueue() {
-        return this.lines().stream()
+        return this.lines()
                 .map(s -> new Tuple2<>(
                         s.substring(0, 1),
                         s.substring(1)
@@ -27,7 +27,7 @@ public class D01 extends AdventDay {
     }
 
     @Override
-    public int firstTask() {
+    public long firstTask() {
         final var queue = inputQueue();
         return step(queue, 0, 50);
     }
@@ -44,7 +44,7 @@ public class D01 extends AdventDay {
     }
 
     @Override
-    public int secondTask() {
+    public long secondTask() {
         final var queue = inputQueue();
         return step2(queue, 0, 50);
     }
