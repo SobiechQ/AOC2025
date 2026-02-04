@@ -1,8 +1,10 @@
 package Days;
 
 import Utils.AdventDay;
+import org.jooq.lambda.Seq;
 import org.jooq.lambda.tuple.Tuple2;
 
+import java.util.stream.IntStream;
 import java.util.stream.LongStream;
 import java.util.stream.Stream;
 
@@ -43,7 +45,7 @@ public class D02 extends AdventDay {
         final var length = this.length(id);
         if (length % 2 == 1)
             return false;
-        final var pow = Math.pow(10, (double) length/ 2);
+        final var pow = Math.pow(10, (double) length / 2);
         return ((int) (id / pow)) == ((int) (id % pow));
     }
 
@@ -60,11 +62,11 @@ public class D02 extends AdventDay {
 
     private long sumInvalid2(long from, long to) {
         return LongStream.range(from, to + 1)
-                .filter(this::isInvalid2)
+                .filter(this::isInvalid2String)
                 .sum();
     }
 
-    private boolean isInvalid2(long id) {
+    private boolean isInvalid2String(long id) {
         final var input = new StringBuilder().append(id);
         var halfLength = input.length() / 2;
 
@@ -85,4 +87,5 @@ public class D02 extends AdventDay {
 
         return false;
     }
+
 }
